@@ -1,0 +1,337 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #e8d9ff);
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-align: center;
+    color: #713b66;
+}
+
+.container {
+    padding: 40px 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.intro h1 {
+    font-size: 2.5rem;
+    color: #e75480;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    font-size: 1.1rem;
+    margin-bottom: 45px;
+}
+
+/* Envelope */
+
+.envelope-container {
+    display: flex;
+    justify-content: center;
+    margin: 80px auto 30px;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #ff91b5;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: transform 0.5s;
+    box-shadow: 0 15px 35px rgba(150, 60, 100, 0.25);
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #f7a5c2;
+    border-radius: 5px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #ffb6cc;
+    clip-path: polygon(0 100%, 0 0, 50% 65%, 100% 0, 100% 100%);
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #ff83aa;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 5;
+}
+
+.heart-seal {
+    position: absolute;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 35px;
+    z-index: 6;
+    transition: opacity 0.4s;
+}
+
+/* Letter */
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    background: #fffaf0;
+    top: 5%;
+    left: 5%;
+    border-radius: 8px;
+    z-index: 2;
+    overflow: hidden;
+    transition: all 1s ease;
+}
+
+.letter-content {
+    padding: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+.letter-content h2 {
+    color: #e75480;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.letter-content p {
+    margin-bottom: 8px;
+}
+
+.letter-content h3 {
+    color: #d64c85;
+}
+
+.signature {
+    font-weight: bold;
+}
+
+/* Open envelope */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .heart-seal {
+    opacity: 0;
+}
+
+.envelope.open .letter {
+    transform: translateY(-150px);
+    height: 330px;
+    z-index: 7;
+    overflow: visible;
+    box-shadow: 0 10px 25px rgba(100, 50, 100, 0.2);
+}
+
+.envelope.open .letter-content {
+    opacity: 1;
+    transition-delay: 0.7s;
+}
+
+.click-text {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #d64c85;
+    margin: 20px 0 50px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* Celebration */
+
+.celebration {
+    display: none;
+    margin: 180px auto 30px;
+    max-width: 900px;
+    animation: appear 1s ease;
+}
+
+.celebration.show {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.celebration > h1 {
+    font-size: 3rem;
+    color: #e75480;
+    text-shadow: 2px 3px white;
+}
+
+.subtitle {
+    margin: 15px;
+    font-size: 1.2rem;
+}
+
+.anime-section {
+    margin-top: 50px;
+}
+
+.anime-section h2 {
+    margin-bottom: 25px;
+}
+
+.anime-gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.anime-card {
+    background: white;
+    padding: 15px;
+    width: 280px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #b87caa44;
+    transition: transform 0.3s;
+}
+
+.anime-card:hover {
+    transform: translateY(-10px) rotate(-1deg);
+}
+
+.anime-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.anime-card h3 {
+    color: #e75480;
+    margin: 15px 0 8px;
+}
+
+.anime-card p {
+    line-height: 1.5;
+}
+
+.final-message {
+    margin: 50px 10px 30px;
+    padding: 30px;
+    background: #ffffffaa;
+    border-radius: 20px;
+}
+
+.final-message h2 {
+    color: #e75480;
+    margin-bottom: 15px;
+}
+
+.final-message p {
+    margin: 10px;
+}
+
+button {
+    background: #e75480;
+    border: none;
+    padding: 15px 30px;
+    color: white;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #e7548055;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c83b70;
+    transform: scale(1.05);
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    animation: floatUp 6s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    padding: 25px;
+    color: #a34d80;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .intro h1 {
+        font-size: 2rem;
+    }
+
+    .envelope {
+        width: 270px;
+        height: 180px;
+    }
+
+    .celebration > h1 {
+        font-size: 2rem;
+    }
+
+    .anime-card {
+        width: 90%;
+    }
+
+    .envelope.open .letter {
+        transform: translateY(-140px);
+        height: 330px;
+    }
+}
